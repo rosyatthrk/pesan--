@@ -3,46 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-  <link rel="shortcut icon" type="image/png" href="img/favicon.png" />
-  <!-- Font -->
+  <link rel="shortcut icon" type="image/png" href="./img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;1,400&display=swap" rel="stylesheet">
-  <!-- CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles/style.css">
   <title>Pesan Rahasia untuk Kamu 💖</title>
 </head>
-<body>
+<body class="birthday-page">
 
   <!-- Canvas Matrix -->
-  <canvas id="matrixCanvas"></canvas>
+  <canvas id="matrixCanvas" aria-hidden="true"></canvas>
 
-  <!-- Audio lagu utama -->
-  <audio class="song" loop>
-    <source src="./music/lagu-utama.mp3">
+  <!-- Audio -->
+  <audio id="mainSong" loop preload="auto">
+    <source src="./music/lagu-utama.mp3" type="audio/mpeg">
   </audio>
-
-  <!-- Audio backsound quote film -->
-  <audio class="quote-song" loop>
-    <source src="./music/terbuang-dalam-waktu.mp3">
+  <audio id="quoteSong" loop preload="auto">
+    <source src="./music/terbuang-dalam-waktu.mp3" type="audio/mpeg">
   </audio>
-
-  <!-- Audio pesan suara -->
-  <audio class="voice-message" preload="auto">
+  <audio id="voiceMessage" preload="auto">
     <source src="./music/pesan-spesial.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- ===== GALERI FOTO INSTAGRAM STORY ===== -->
-  <div class="photo-gallery" id="photoGallery">
-    <div class="story-ring">
-      <img src="./img/foto1.jpg" alt="Foto 1" class="gallery-photo active" data-index="0">
-      <img src="./img/foto2.jpg" alt="Foto 2" class="gallery-photo" data-index="1">
-      <img src="./img/foto3.jpg" alt="Foto 3" class="gallery-photo" data-index="2">
-      <img src="./img/foto4.jpg" alt="Foto 4" class="gallery-photo" data-index="3">
-      <img src="./img/foto5.jpg" alt="Foto 5" class="gallery-photo" data-index="4">
+  <!-- Tombol musik mengambang (untuk mengakali autoplay policy) -->
+  <button id="musicToggle" class="music-toggle" aria-label="Putar / jeda musik">🎵</button>
+
+  <!-- ===== GALERI FOTO ===== -->
+  <section class="photo-gallery" id="photoGallery" aria-label="Galeri foto kenangan">
+    <div class="story-ring" role="list">
+      <img src="./img/foto1.jpg" alt="Foto kenangan 1" class="gallery-photo active" data-index="0" role="listitem">
+      <img src="./img/foto2.jpg" alt="Foto kenangan 2" class="gallery-photo" data-index="1" role="listitem">
+      <img src="./img/foto3.jpg" alt="Foto kenangan 3" class="gallery-photo" data-index="2" role="listitem">
+      <img src="./img/foto4.jpg" alt="Foto kenangan 4" class="gallery-photo" data-index="3" role="listitem">
+      <img src="./img/foto5.jpg" alt="Foto kenangan 5" class="gallery-photo" data-index="4" role="listitem">
     </div>
-    <div class="gallery-nav">
+    <div class="gallery-nav" aria-hidden="true">
       <span class="gallery-dot active"></span>
       <span class="gallery-dot"></span>
       <span class="gallery-dot"></span>
@@ -50,45 +46,43 @@
       <span class="gallery-dot"></span>
     </div>
     <p class="gallery-hint">👆 tap foto</p>
-  </div>
+  </section>
 
   <!-- ===== KONTEN UTAMA ===== -->
-  <div class="container">
+  <main class="container">
 
-    <!-- BAGIAN 1: Pembuka -->
-    <div class="one">
-      <h1 class="one">
+    <!-- 1: Pembuka -->
+    <section class="section one">
+      <h1 class="one-title">
         &gt; ACCESS_GRANTED <span id="name">Kamu</span> 💖
       </h1>
       <p class="two" id="greetingText">
         Sistem berhasil dibobol. Aku menyusup ke sini buat kasih kamu satu pesan rahasia...
       </p>
-    </div>
+    </section>
 
-    <!-- BAGIAN 2: Konfirmasi -->
-    <div class="three">
+    <!-- 2: Konfirmasi -->
+    <section class="section three">
       <p>Bukan ucapan biasa. Tapi <strong>PENGAKUAN</strong>. 🎓</p>
-    </div>
+    </section>
 
-    <!-- BAGIAN 3: KERTAS SURAT DENGAN EFEK KETIK -->
-    <div class="four">
+    <!-- 3: Surat dengan efek ketik -->
+    <section class="section four">
       <div class="paper">
         <div class="paper-header">
           <span class="paper-label">// PESAN_RAHASIA.txt</span>
-          <span class="paper-dots">● ● ●</span>
+          <span class="paper-dots" aria-hidden="true">● ● ●</span>
         </div>
         <div class="paper-content">
           <p id="typedText" class="typed-text"></p>
-          <span class="cursor">_</span>
+          <span class="cursor" aria-hidden="true">_</span>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- BAGIAN 4: Alasan Kenapa Dia Hebat -->
-    <div class="five">
-      <p class="idea-1">
-        Aku nggak main-main waktu bilang kamu hebat.
-      </p>
+    <!-- 4: Alasan dia hebat -->
+    <section class="section five">
+      <p class="idea-1">Aku nggak main-main waktu bilang kamu hebat.</p>
       <p class="idea-2">
         Kamu anak <strong>OSIS</strong>. Kamu aktif di <strong>KAR</strong>. <br />
         Kamu bisa masuk <strong>kelas IPA murni</strong>.
@@ -98,21 +92,16 @@
         <strong>Kamu masih bisa backup adik-adik kamu.</strong>
       </p>
       <p class="idea-4">Dan yang paling aku kagum,</p>
-      <p class="idea-5">
-        Kamu bisa bagi waktu buat semua itu.
-        <span>🥺</span>
-      </p>
-      <p class="idea-6">
-        <span>W</span>
-        <span>O</span>
-        <span>W</span>
-      </p>
-    </div>
+      <p class="idea-5">Kamu bisa bagi waktu buat semua itu. <span aria-hidden="true">🥺</span></p>
+      <p class="idea-6" aria-label="Wow"><span>W</span><span>O</span><span>W</span></p>
+    </section>
 
-    <!-- BAGIAN 5: Profil -->
-    <div class="six">
-      <img src="./img/ayang.png" alt="Dia yang hebat" class="profile-picture" id="imagePath" />
-      <img src="img/hat.svg" alt="Topi" class="hat" />
+    <!-- 5: Profil -->
+    <section class="section six">
+      <div class="profile-wrap">
+        <img src="./img/ayang.png" alt="Dia yang hebat" class="profile-picture" id="profilePicture" />
+        <img src="./img/hat.svg" alt="Topi" class="hat" />
+      </div>
       <div class="wish">
         <h3 class="wish-hbd">KAMU HEBAT!</h3>
         <h5 class="wish-text">
@@ -121,82 +110,35 @@
           dan yang paling penting: <strong>KAMU KUAT.</strong>"
         </h5>
       </div>
-    </div>
+    </section>
 
-    <!-- BAGIAN 6: Balon -->
-    <div class="seven">
-      <div class="ballons">
-        <img src="img/ballon2.svg" alt="Ballon" />
-        <img src="img/ballon1.svg" alt="Ballon" />
-        <img src="img/ballon3.svg" alt="Ballon" />
-        <img src="img/ballon2.svg" alt="Ballon" />
-        <img src="img/ballon1.svg" alt="Ballon" />
-        <img src="img/ballon3.svg" alt="Ballon" />
-        <img src="img/ballon2.svg" alt="Ballon" />
-        <img src="img/ballon1.svg" alt="Ballon" />
-        <img src="img/ballon3.svg" alt="Ballon" />
-        <img src="img/ballon2.svg" alt="Ballon" />
-        <img src="img/ballon1.svg" alt="Ballon" />
-        <img src="img/ballon3.svg" alt="Ballon" />
-        <img src="img/ballon2.svg" alt="Ballon" />
-        <img src="img/ballon1.svg" alt="Ballon" />
-        <img src="img/ballon3.svg" alt="Ballon" />
-        <img src="img/ballon2.svg" alt="Ballon" />
-        <img src="img/ballon1.svg" alt="Ballon" />
-        <img src="img/ballon3.svg" alt="Ballon" />
-        <img src="img/ballon2.svg" alt="Ballon" />
-        <img src="img/ballon1.svg" alt="Ballon" />
-        <img src="img/ballon3.svg" alt="Ballon" />
-        <img src="img/ballon2.svg" alt="Ballon" />
-        <img src="img/ballon1.svg" alt="Ballon" />
-        <img src="img/ballon3.svg" alt="Ballon" />
-        <img src="img/ballon2.svg" alt="Ballon" />
-        <img src="img/ballon1.svg" alt="Ballon" />
-        <img src="img/ballon3.svg" alt="Ballon" />
-        <img src="img/ballon2.svg" alt="Ballon" />
-        <img src="img/ballon1.svg" alt="Ballon" />
-        <img src="img/ballon3.svg" alt="Ballon" />
-        <img src="img/ballon2.svg" alt="Ballon" />
-        <img src="img/ballon1.svg" alt="Ballon" />
-        <img src="img/ballon3.svg" alt="Ballon" />
-      </div>
-    </div>
+    <!-- 6: Balon -->
+    <section class="section seven" aria-hidden="true">
+      <div class="ballons" id="ballons"></div>
+    </section>
 
-    <!-- BAGIAN 7: Konfeti -->
-    <div class="eight">
-      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" /></svg>
-      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" /></svg>
-      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" /></svg>
-      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" /></svg>
-      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" /></svg>
-      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" /></svg>
-      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" /></svg>
-      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" /></svg>
-      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="20" r="20" /></svg>
-    </div>
+    <!-- 7: Konfeti -->
+    <section class="section eight" aria-hidden="true" id="confetti"></section>
 
-    <!-- BAGIAN 8: Penutup + Quote Film + Pesan Suara -->
-    <div class="nine">
-      <p class="final-quote">
+    <!-- 8: Penutup + Quote Film + Pesan Suara -->
+    <section class="section nine">
+      <p class="final-quote" id="finalQuote">
         "Kalo di ulang 1000 kali pun, aku akan tetap milih kamu."
       </p>
-      <p class="quote-source">— Sore: Istri dari Masa Depan</p>
+      <p class="quote-source" id="quoteSource">— Sore: Istri dari Masa Depan</p>
       <p class="final-message">Kamu tau aku siapakan? 💖</p>
-      <p id="replay">&gt; klik di sini kalau mau lihat lagi _</p>
-      <p class="last-smile">💖</p>
 
-      <!-- TOMBOL PESAN SUARA -->
-      <p id="voicePrompt" class="voice-prompt">
+      <button id="replay" class="link-button">&gt; klik di sini kalau mau lihat lagi _</button>
+      <p class="last-smile" aria-hidden="true">💖</p>
+
+      <button id="voicePrompt" class="voice-prompt link-button">
         &gt; mau dengar kalimat dari aku? 🎧_
-      </p>
-    </div>
+      </button>
+    </section>
 
-  </div>
+  </main>
 
-  <!-- GSAP & SweetAlert -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <!-- Main JS -->
   <script src="./scripts/birthday.js"></script>
 </body>
 </html>
