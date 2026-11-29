@@ -1,362 +1,299 @@
-console.log("AKU JALAN!");
-// ===== BIRTHDAY PAGE SCRIPTS =====
+// ============================================================
+// BIRTHDAY PAGE — semua logika
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
 
-// ===== TEKS SURAT YANG AKAN DIKETIK =====
-const suratText = `Hai. Aku mau jujur sama kamu.
+  // ---------- 0. ELEMEN ----------
+  const matrixCanvas = document.getElementById('matrixCanvas');
+  const mainSong     = document.getElementById('mainSong');
+  const quoteSong    = document.getElementById('quoteSong');
+  const voiceMessage = document.getElementById('voiceMessage');
+  const musicToggle  = document.getElementById('musicToggle');
 
-Waktu kamu tanya, aku bohong. Bukan aku yang ngasih mini gift card dan coklat itu. Tapi aku nggak bisa bilang jujur waktu itu. Maafin aku ya.
+  const typedText    = document.getElementById('typedText');
+  const finalQuote   = document.getElementById('finalQuote');
+  const quoteSource  = document.getElementById('quoteSource');
+  const replayBtn    = document.getElementById('replay');
+  const voicePrompt  = document.getElementById('voicePrompt');
 
-Sebenernya... aku suka sama kamu. Udah lama. Dan aku mau sama kamu.
+  const gallery      = document.getElementById('photoGallery');
+  const galleryPhotos = gallery ? gallery.querySelectorAll('.gallery-photo') : [];
+  const galleryDots   = gallery ? gallery.querySelectorAll('.gallery-dot') : [];
 
-Aku tau kamu hebat. Kamu bisa jalanin OSIS, KAR, EXOTIC, kelas IPA murni, semua bareng. Aku kagum. Aku bangga. Dan aku pengen kamu tau itu.
+  // ---------- 1. MATRIX BACKGROUND ----------
+  (function initMatrix() {
+    if (!matrixCanvas) return;
+    const ctx = matrixCanvas.getContext('2d');
+    let w, h, cols, drops;
+    const chars = '01アイウエオカキクケコサシスセソタチツテト💖';
+    const fontSize = 16;
 
-Ini bukan ucapan ulang tahun. Ini pengakuan.`;
+    function resize() {
+      w = matrixCanvas.width  = window.innerWidth;
+      h = matrixCanvas.height = window.innerHeight;
+      cols  = Math.floor(w / fontSize);
+      drops = Array(cols).fill(1);
+    }
+    resize();
+    window.addEventListener('resize', resize);
 
-// ===== EFEK MATRIX PINK =====
-function startMatrix() {
-  const canvas = document.getElementById("matrixCanvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  const chars = "01♥❤LOVEKAMU0123456789ABCDEF".split("");
-  const fontSize = 16;
-  const columns = canvas.width / fontSize;
-  const drops = [];
-  for (let i = 0; i < columns; i++) drops[i] = Math.random() * -100;
-
-  function draw() {
-    ctx.fillStyle = "rgba(10, 10, 10, 0.05)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.font = fontSize + "px monospace";
-
-    for (let i = 0; i < drops.length; i++) {
-      const pinkShades = ["#ff69b4", "#ff1493", "#ffb6c1", "#ffc0cb"];
-      ctx.fillStyle = pinkShades[Math.floor(Math.random() * pinkShades.length)];
-      const text = chars[Math.floor(Math.random() * chars.length)];
-      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-        drops[i] = 0;
+    function draw() {
+      ctx.fillStyle = 'rgba(10, 0, 20, 0.08)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#ff4d8d';
+      ctx.font = fontSize + 'px monospace';
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > h && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
       }
-      drops[i]++;
     }
-  }
+    setInterval(draw, 60);
+  })();
 
-  window.matrixInterval = setInterval(draw, 50);
-
-  window.addEventListener("resize", () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  });
-}
-
-// ===== GALERI FOTO =====
-function initGallery() {
-  const photos = document.querySelectorAll(".gallery-photo");
-  const dots = document.querySelectorAll(".gallery-dot");
-  const gallery = document.getElementById("photoGallery");
-
-  if (photos.length === 0) return;
-
-  let currentIndex = 0;
-
-  function showPhoto(index) {
-    photos.forEach((p, i) => p.classList.toggle("active", i === index));
-    dots.forEach((d, i) => d.classList.toggle("active", i === index));
-    currentIndex = index;
-  }
-
-  gallery.addEventListener("click", () => {
-    const nextIndex = (currentIndex + 1) % photos.length;
-    showPhoto(nextIndex);
-  });
-
-  // Auto ganti foto tiap 3 detik
-  setInterval(() => {
-    const nextIndex = (currentIndex + 1) % photos.length;
-    showPhoto(nextIndex);
-  }, 3000);
-}
-
-// ===== EFEK KETIK =====
-function typeWriter(element, text, speed = 85, callback) {
-  let i = 0;
-  element.innerHTML = "";
-
-  function type() {
-    if (i < text.length) {
-      if (text.charAt(i) === "\n") {
-        element.innerHTML += "<br>";
-      } else {
-        element.innerHTML += text.charAt(i);
-      }
-      i++;
-      setTimeout(type, speed);
-    } else if (callback) {
-      callback();
-    }
-  }
-  type();
-}
-
-// ===== LOAD =====
-window.addEventListener("load", () => {
-  startMatrix();
-  initGallery();
-
-  Swal.fire({
-    title: "Mau nyalain lagu di background?",
-    icon: "question",
-    showCancelButton: true,
-    confirmButtonColor: "#ff69b4",
-    cancelButtonColor: "#555",
-    confirmButtonText: "Iya",
-    cancelButtonText: "Nggak",
-    background: "#0a0a0a",
-    color: "#ff69b4",
-  }).then((result) => {
-    if (result.isConfirmed) {
-      const song = document.querySelector(".song");
-      song.volume = 0.5;
-      song.play().catch(() => {});
-    }
-    animationTimeline();
-  });
-});
-
-// ===== ANIMASI UTAMA =====
-const animationTimeline = () => {
-  const hbd = document.getElementsByClassName("wish-hbd")[0];
-  hbd.innerHTML = `<span>${hbd.innerHTML.split("").join("</span><span>")}</span>`;
-
-  const ideaTextTrans = { opacity: 0, y: -20, rotationX: 5, skewX: "15deg" };
-  const ideaTextTransLeave = { opacity: 0, y: 20, rotationY: 5, skewY: "-15deg" };
-
-  const tl = gsap.timeline();
-
-  tl.to(".container", 0.6, { visibility: "visible" })
-    .from(".one", 0.7, { opacity: 0, y: 10 })
-    .from(".two", 0.4, { opacity: 0, y: 10 })
-    .to(".one", 0.7, { opacity: 0, y: 10 }, "+=3.5")
-    .to(".two", 0.7, { opacity: 0, y: 10 }, "-=1")
-    .from(".three", 0.7, { opacity: 0, y: 10 })
-    .to(".three", 0.7, { opacity: 0, y: 10 }, "+=3")
-
-    // ===== KERTAS + EFEK KETIK =====
-    .from(".four", 0.7, { scale: 0.8, opacity: 0 })
-    .add(() => {
-      tl.pause();
-      typeWriter(
-        document.getElementById("typedText"),
-        suratText,
-        35,
-        () => { tl.resume(); }
-      );
-    })
-    .to(".four", 0.5, { scale: 0.9, opacity: 0, y: -100 }, "+=1")
-
-    // ===== BAGIAN FIVE =====
-    .from(".idea-1", 0.7, ideaTextTrans)
-    .to(".idea-1", 0.7, ideaTextTransLeave, "+=3.5")
-    .from(".idea-2", 0.7, ideaTextTrans)
-    .to(".idea-2", 0.7, ideaTextTransLeave, "+=3.5")
-    .from(".idea-3", 0.7, ideaTextTrans)
-    .to(".idea-3 strong", 0.5, {
-      scale: 1.1,
-      x: 10,
-      backgroundColor: "rgb(255, 105, 180)",
-      color: "#fff",
-    })
-    .to(".idea-3", 0.7, ideaTextTransLeave, "+=3.5")
-    .from(".idea-4", 0.7, ideaTextTrans)
-    .to(".idea-4", 0.7, ideaTextTransLeave, "+=3.5")
-    .from(".idea-5", 0.7, {
-      rotationX: 15,
-      rotationZ: -10,
-      skewY: "-5deg",
-      y: 50,
-      z: 10,
-      opacity: 0,
-    }, "+=1.5")
-    .to(".idea-5 span", 0.7, { rotation: 90, x: 8 }, "+=1.4")
-    .to(".idea-5", 0.7, { scale: 0.2, opacity: 0 }, "+=2")
-    .staggerFrom(".idea-6 span", 0.8, {
-      scale: 3,
-      opacity: 0,
-      rotation: 15,
-      ease: "expo.out",
-    }, 0.2)
-    .staggerTo(".idea-6 span", 0.8, {
-      scale: 3,
-      opacity: 0,
-      rotation: -15,
-      ease: "expo.out",
-    }, 0.2, "+=1.5")
-
-    // ===== BALON =====
-    .staggerFromTo(".ballons img", 2.5,
-      { opacity: 0.9, y: 1400 },
-      { opacity: 1, y: -1000 },
-      0.2
-    )
-
-    // ===== PROFIL =====
-    .from(".profile-picture", 0.5, {
-      scale: 3.5,
-      opacity: 0,
-      x: 25,
-      y: -25,
-      rotationZ: -45,
-    }, "-=2")
-    .from(".hat", 0.5, {
-      x: -100,
-      y: 350,
-      rotation: -180,
-      opacity: 0,
-    })
-    .staggerFrom(".wish-hbd span", 0.7, {
-      opacity: 0,
-      y: -50,
-      rotation: 150,
-      skewX: "30deg",
-      ease: "elastic.out(1, 0.5)",
-    }, 0.1)
-    .staggerFromTo(".wish-hbd span", 0.7,
-      { scale: 1.4, rotationY: 150 },
-      { scale: 1, rotationY: 0, color: "#ff69b4", ease: "expo.out" },
-      0.1,
-      "party"
-    )
-    .from(".wish h5", 0.5, {
-      opacity: 0,
-      y: 10,
-      skewX: "-15deg",
-    }, "party")
-
-    // ===== KONFETI =====
-    .staggerTo(".eight svg", 1.5, {
-      visibility: "visible",
-      opacity: 0,
-      scale: 80,
-      repeat: 3,
-      repeatDelay: 1.4,
-    }, 0.3)
-    .to(".six", 0.5, { opacity: 0, y: 30, zIndex: "-1" })
-
-    // ===== PENUTUP: QUOTE FILM + BACKSOUND =====
-    .from(".final-quote", 1.2, {
-      opacity: 0,
-      y: 30,
-      scale: 0.9,
-      onStart: () => {
-        const songAudio = document.querySelector(".song");
-        const quoteAudio = document.querySelector(".quote-song");
-
-        // Fade out lagu utama
-        if (songAudio && !songAudio.paused) {
-          let fadeOut = setInterval(() => {
-            if (songAudio.volume > 0.05) {
-              songAudio.volume -= 0.05;
-            } else {
-              clearInterval(fadeOut);
-              songAudio.pause();
-            }
-          }, 100);
-        }
-
-        // Fade in backsound quote
-        if (quoteAudio) {
-          quoteAudio.volume = 0;
-          quoteAudio.play().catch(() => {});
-          let fadeIn = setInterval(() => {
-            if (quoteAudio.volume < 0.6) {
-              quoteAudio.volume += 0.05;
-            } else {
-              clearInterval(fadeIn);
-            }
-          }, 100);
-        }
-      },
-    })
-    .from(".quote-source", 0.8, { opacity: 0, y: 10 }, "-=0.5")
-    .from(".final-message", 1, {
-      opacity: 0,
-      scale: 0.5,
-      ease: "back.out(1.7)",
-    }, "+=1")
-    .from(".nine p", 1, ideaTextTrans, 1.2)
-    .to(".last-smile", 0.5, { scale: 1.3, rotation: 10 }, "+=1");
-
-  // ===== PESAN SUARA =====
-  const voicePrompt = document.getElementById("voicePrompt");
-  const songAudio = document.querySelector(".song");
-  const quoteAudio = document.querySelector(".quote-song");
-  const voiceAudio = document.querySelector(".voice-message");
-
-  gsap.set(voicePrompt, { opacity: 0, y: 20 });
-
-  tl.eventCallback("onComplete", () => {
-    gsap.to(voicePrompt, {
-      opacity: 1,
-      y: 0,
-      duration: 1,
-      ease: "power2.out",
-      delay: 0.5,
+  // ---------- 2. AUTO-PLAY MUSIK (dengan fallback user gesture) ----------
+  let mainSongStarted = false;
+  function startMainSong() {
+    if (!mainSong || mainSongStarted) return;
+    mainSong.volume = 0.5;
+    mainSong.play().then(() => {
+      mainSongStarted = true;
+      musicToggle.classList.add('playing');
+    }).catch(() => {
+      // autoplay diblok — tunggu gesture
     });
+  }
+
+  // Coba langsung, kalau gagal tunggu interaksi user pertama
+  startMainSong();
+  document.body.addEventListener('pointerdown', () => {
+    startMainSong();
+    // Sinkronkan tombol kalau sedang playing
+    if (mainSong && !mainSong.paused) musicToggle.classList.add('playing');
+  }, { once: true });
+
+  musicToggle.addEventListener('click', () => {
+    if (!mainSong) return;
+    if (mainSong.paused) {
+      mainSong.play().then(() => musicToggle.classList.add('playing')).catch(() => {});
+    } else {
+      mainSong.pause();
+      musicToggle.classList.remove('playing');
+    }
   });
 
-  voicePrompt.addEventListener("click", () => {
-    // Sembunyikan prompt
-    gsap.to(voicePrompt, {
-      opacity: 0,
-      y: -20,
-      duration: 0.5,
-      onComplete: () => { voicePrompt.style.display = "none"; },
-    });
+  // ---------- 3. TYPING EFFECT SURAT ----------
+  const letterText = `Hai kamu...
 
-    // Fade out semua audio yang sedang jalan
-    [songAudio, quoteAudio].forEach((audio) => {
-      if (audio && !audio.paused) {
-        let fadeOut = setInterval(() => {
-          if (audio.volume > 0.05) {
-            audio.volume -= 0.05;
+Aku nggak tau harus mulai dari mana.
+Tapi yang jelas, aku pengen kamu tau:
+kamu itu luar biasa.
+
+Bukan karena kamu sempurna,
+tapi karena kamu tetap jalan
+walau kadang capek sendiri.
+
+Terima kasih sudah jadi kamu. 💖`;
+
+  let typingIndex = 0;
+  let typingTimer = null;
+
+  function typeLetter() {
+    if (!typedText) return;
+    if (typingIndex <= letterText.length) {
+      typedText.textContent = letterText.slice(0, typingIndex);
+      typingIndex++;
+      typingTimer = setTimeout(typeLetter, 40);
+    }
+  }
+
+  // Mulai mengetik saat section surat masuk viewport
+  const paperSection = document.querySelector('.four');
+  if (paperSection && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          typeLetter();
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    io.observe(paperSection);
+  } else {
+    typeLetter(); // fallback
+  }
+
+  // ---------- 4. QUOTE FILM + BACKSOUND (FIX UTAMA) ----------
+  // Fungsi ini dipanggil saat section .nine masuk viewport.
+  // Kita: (a) tampilkan quote, (b) fade mainSong, (c) play quoteSong.
+  let quoteActivated = false;
+
+  function activateQuoteSection() {
+    if (quoteActivated) return;
+    quoteActivated = true;
+
+    // (a) Pastikan quote terlihat
+    if (finalQuote)  finalQuote.classList.add('visible');
+    if (quoteSource) quoteSource.classList.add('visible');
+
+    // (b) Fade out main song, play quote song
+    if (mainSong) {
+      const fadeOut = setInterval(() => {
+        if (mainSong.volume > 0.05) {
+          mainSong.volume = Math.max(0, mainSong.volume - 0.05);
+        } else {
+          clearInterval(fadeOut);
+          mainSong.pause();
+        }
+      }, 100);
+    }
+
+    if (quoteSong) {
+      quoteSong.volume = 0;
+      quoteSong.currentTime = 0;
+      quoteSong.play().then(() => {
+        // Fade in
+        const fadeIn = setInterval(() => {
+          if (quoteSong.volume < 0.6) {
+            quoteSong.volume = Math.min(0.6, quoteSong.volume + 0.05);
           } else {
-            clearInterval(fadeOut);
-            audio.pause();
+            clearInterval(fadeIn);
           }
         }, 100);
+      }).catch(err => {
+        console.warn('[quoteSong] autoplay diblok, tunggu gesture:', err.name);
+        // Fallback: play setelah gesture berikutnya
+        const retry = () => {
+          quoteSong.play().catch(() => {});
+          document.body.removeEventListener('pointerdown', retry);
+        };
+        document.body.addEventListener('pointerdown', retry, { once: true });
+      });
+    }
+  }
+
+  const nineSection = document.querySelector('.nine');
+  if (nineSection && 'IntersectionObserver' in window) {
+    const ioQuote = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          activateQuoteSection();
+          ioQuote.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    ioQuote.observe(nineSection);
+  } else if (nineSection) {
+    // fallback: langsung aktifkan kalau tidak ada IO
+    activateQuoteSection();
+  }
+
+  // ---------- 5. VOICE MESSAGE ----------
+  if (voicePrompt) {
+    voicePrompt.addEventListener('click', () => {
+      if (!voiceMessage) return;
+      // Pause musik lain dulu
+      if (mainSong && !mainSong.paused) mainSong.pause();
+      if (quoteSong && !quoteSong.paused) quoteSong.pause();
+
+      voiceMessage.currentTime = 0;
+      voiceMessage.play().then(() => {
+        Swal.fire({
+          icon: 'info',
+          title: '🎧 Pesan spesial',
+          text: 'Dengarkan ya...',
+          timer: 2000,
+          showConfirmButton: false
+        });
+      }).catch(err => {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Audio tidak bisa diputar',
+          text: 'File pesan-spesial.mp3 mungkin belum ada, atau browser memblokir. Coba klik sekali lagi.',
+          confirmButtonColor: '#ff4d8d'
+        });
+        console.warn(err);
+      });
+
+      voiceMessage.onended = () => {
+        // Setelah voice selesai, main song balik (opsional)
+        // mainSong.play().catch(() => {});
+      };
+    });
+  }
+
+  // ---------- 6. REPLAY ----------
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      // Reset typed letter
+      typingIndex = 0;
+      if (typingTimer) clearTimeout(typingTimer);
+      if (typedText) typedText.textContent = '';
+      typeLetter();
+
+      // Reset quote section
+      quoteActivated = false;
+      if (finalQuote)  finalQuote.classList.remove('visible');
+      if (quoteSource) quoteSource.classList.remove('visible');
+
+      // Scroll ke atas
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Restart main song
+      if (mainSong) {
+        mainSong.volume = 0.5;
+        mainSong.play().catch(() => {});
+      }
+      if (quoteSong) {
+        quoteSong.pause();
+        quoteSong.currentTime = 0;
       }
     });
+  }
 
-    // Putar pesan suara
-    setTimeout(() => {
-      voiceAudio.volume = 0.8;
-      voiceAudio.play().catch((err) => console.warn("Gagal memutar:", err));
-    }, 1200);
+  // ---------- 7. GALERI FOTO ----------
+  let currentPhoto = 0;
+  function showPhoto(idx) {
+    if (!galleryPhotos.length) return;
+    currentPhoto = (idx + galleryPhotos.length) % galleryPhotos.length;
+    galleryPhotos.forEach((p, i) => p.classList.toggle('active', i === currentPhoto));
+    galleryDots.forEach((d, i) => d.classList.toggle('active', i === currentPhoto));
+  }
+  galleryPhotos.forEach((photo, idx) => {
+    photo.addEventListener('click', () => showPhoto(idx + 1));
   });
+  // Auto slide tiap 4 detik
+  if (galleryPhotos.length > 1) {
+    setInterval(() => showPhoto(currentPhoto + 1), 4000);
+  }
 
-  // Replay
-  document.getElementById("replay").addEventListener("click", () => {
-    // Reset audio ke kondisi awal
-    if (songAudio) {
-      songAudio.volume = 0.5;
-      songAudio.currentTime = 0;
+  // ---------- 8. BALON & KONFETI (generate dinamis) ----------
+  const ballonsWrap = document.getElementById('ballons');
+  if (ballonsWrap) {
+    for (let i = 0; i < 30; i++) {
+      const img = document.createElement('img');
+      const n = (i % 3) + 1;
+      img.src = `./img/ballon${n}.svg`;
+      img.alt = '';
+      img.style.animationDelay = (Math.random() * 5) + 's';
+      img.style.left = (Math.random() * 100) + '%';
+      ballonsWrap.appendChild(img);
     }
-    if (quoteAudio) {
-      quoteAudio.pause();
-      quoteAudio.currentTime = 0;
-      quoteAudio.volume = 0.6;
+  }
+
+  const confettiWrap = document.getElementById('confetti');
+  if (confettiWrap) {
+    for (let i = 0; i < 20; i++) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 40 40');
+      svg.innerHTML = '<circle cx="20" cy="20" r="20"/>';
+      svg.style.left = (Math.random() * 100) + '%';
+      svg.style.animationDelay = (Math.random() * 3) + 's';
+      svg.style.fill = ['#ff4d8d', '#ffd166', '#06d6a0', '#118ab2'][i % 4];
+      confettiWrap.appendChild(svg);
     }
-    if (voiceAudio) {
-      voiceAudio.pause();
-      voiceAudio.currentTime = 0;
-    }
-    if (voicePrompt) {
-      voicePrompt.style.display = "block";
-    }
-    tl.restart();
-  });
-};
+  }
+
+  console.log('✅ birthday.js loaded — quote section ready');
+});
